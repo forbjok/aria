@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import ChatPost from "./ChatPost.vue";
-
 import { useChatStore } from "@/stores/chat";
+import ChatPost from "./ChatPost.vue";
 
 const chatStore = useChatStore();
 </script>

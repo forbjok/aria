@@ -1,18 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-
 import { filesize } from "filesize";
-
-import { useMainStore } from "@/stores/main";
-import { type NewEmote, useRoomStore } from "@/stores/room";
-
-import type { Emote } from "@/models";
-
+import { computed, ref } from "vue";
 import Button from "@/components/common/Button.vue";
 import ConfirmDialog from "@/components/common/ConfirmDialog.vue";
 import Dialog from "@/components/common/Dialog.vue";
 import Image from "@/components/common/Image.vue";
 import Toolbar from "@/components/common/Toolbar.vue";
+import type { Emote } from "@/models";
+import { useMainStore } from "@/stores/main";
+import { type NewEmote, useRoomStore } from "@/stores/room";
 
 const UPLOADING_TEXT = "Uploading...";
 

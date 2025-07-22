@@ -1,14 +1,12 @@
 import axios, { AxiosError, type AxiosProgressEvent, type RawAxiosRequestHeaders } from "axios";
 import { defineStore } from "pinia";
 import { computed, ref, watch } from "vue";
-
-import { useMainStore } from "./main";
-
 import type { Content, Emote, Room } from "@/models";
 import { AriaWebSocket } from "@/services/websocket";
 import { DEFAULT_ROOM_SETTINGS, type RoomSettings } from "@/settings";
 import { tryParseJson } from "@/utils/json";
 import { getTimestamp } from "@/utils/timestamp";
+import { useMainStore } from "./main";
 
 export interface ClaimRequest {
   name: string;

@@ -3,14 +3,12 @@ import { filesize } from "filesize";
 import { computed, ref, watch } from "vue";
 
 import ConfirmDialog from "@/components/common/ConfirmDialog.vue";
-import ChatPost from "./ChatPost.vue";
-import EmoteSelector from "./EmoteSelector.vue";
-
 import type { Post } from "@/models";
-
 import { useChatStore } from "@/stores/chat";
 import { useMainStore } from "@/stores/main";
 import { useRoomStore } from "@/stores/room";
+import ChatPost from "./ChatPost.vue";
+import EmoteSelector from "./EmoteSelector.vue";
 
 const mainStore = useMainStore();
 const roomStore = useRoomStore();

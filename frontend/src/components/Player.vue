@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
-
 import videojs from "video.js";
+import type VideojsPlayer from "video.js/dist/types/player";
+import { ref, watch } from "vue";
 import YouTubePlayer from "youtube-player";
 import PlayerStates from "youtube-player/dist/constants/PlayerStates";
-
 import { type ContentInfo, ContentType } from "@/utils/content";
 import { delay } from "@/utils/delay";
-import type VideojsPlayer from "video.js/dist/types/player";
 
 interface PlaybackController {
   getDuration(): Promise<number>;

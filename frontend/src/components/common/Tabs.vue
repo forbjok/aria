@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type VNode, h, ref, toRefs, useSlots } from "vue";
+import { h, ref, toRefs, useSlots, type VNode } from "vue";
 
 import Button from "./Button.vue";
 

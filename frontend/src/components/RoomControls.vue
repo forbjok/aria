@@ -4,11 +4,9 @@ import { ref } from "vue";
 import Button from "@/components/common/Button.vue";
 import Dialog from "@/components/common/Dialog.vue";
 import Toolbar from "@/components/common/Toolbar.vue";
-
-import Player from "./Player.vue";
-
 import { useRoomStore } from "@/stores/room";
 import { type ContentInfo, ContentKind, getContentInfo } from "@/utils/content";
+import Player from "./Player.vue";
 
 const emit = defineEmits<(e: "set-content", url: string) => void>();
 
@@ -21,7 +19,7 @@ const statusText = ref<string>();
 const addLivestreamOrVodDialog = ref<typeof Dialog>();
 const player = ref<typeof Player>();
 
-let cancelTimeout: number | undefined = undefined;
+let cancelTimeout: number | undefined;
 
 const setContent = async () => {
   if (!contentUrl.value) return;

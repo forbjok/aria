@@ -6,16 +6,14 @@ import LogIn from "@/components/admin/LogIn.vue";
 import Chat from "@/components/chat/Chat.vue";
 import ToastChat from "@/components/chat/ToastChat.vue";
 import Dialog from "@/components/common/Dialog.vue";
-import Player from "./Player.vue";
-import RoomControls from "./RoomControls.vue";
-
+import type { Content } from "@/models";
 import { useMainStore } from "@/stores/main";
 import { type PlaybackState, useRoomStore } from "@/stores/room";
-
-import type { Content } from "@/models";
 import { type ContentInfo, ContentKind, getContentInfo } from "@/utils/content";
 import { delay } from "@/utils/delay";
 import { getTimestamp } from "@/utils/timestamp";
+import Player from "./Player.vue";
+import RoomControls from "./RoomControls.vue";
 
 const AdminPanel = defineAsyncComponent(() => import("@/components/admin/AdminPanel.vue"));
 

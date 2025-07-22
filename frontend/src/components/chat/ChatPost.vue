@@ -3,12 +3,10 @@ import { format, isSameDay, isSameYear, parseJSON } from "date-fns";
 import { ref, toRefs } from "vue";
 
 import Image from "@/components/common/Image.vue";
-
-import PostComment from "./PostComment.vue";
+import type { Post } from "@/models";
 
 import { useRoomStore } from "@/stores/room";
-
-import type { Post } from "@/models";
+import PostComment from "./PostComment.vue";
 
 interface Props {
   post: Post;

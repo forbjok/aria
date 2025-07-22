@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { ref, toRefs } from "vue";
-
-import type { Emote } from "@/models";
-
 import Image from "@/components/common/Image.vue";
+import type { Emote } from "@/models";
 
 const props = defineProps<{
   emote: Emote;

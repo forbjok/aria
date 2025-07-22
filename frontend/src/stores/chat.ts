@@ -1,12 +1,10 @@
 import axios from "axios";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
-
-import { useMainStore } from "./main";
-import { useRoomStore } from "./room";
-
 import type { Post } from "@/models";
 import { delay } from "@/utils/delay";
+import { useMainStore } from "./main";
+import { useRoomStore } from "./room";
 
 export interface NewPost {
   name: string;

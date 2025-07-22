@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { onBeforeMount, ref } from "vue";
 import { RouterView } from "vue-router";
-
-import { useMainStore } from "@/stores/main";
-
 import Loading from "@/components/common/Loading.vue";
+import { useMainStore } from "@/stores/main";
 
 const isInitialized = ref(false);
 const isLoading = ref(true);

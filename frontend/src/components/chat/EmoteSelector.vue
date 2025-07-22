@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
-
-import { useRoomStore } from "@/stores/room";
+import Image from "@/components/common/Image.vue";
 
 import type { Emote } from "@/models";
-
-import Image from "@/components/common/Image.vue";
+import { useRoomStore } from "@/stores/room";
 
 const emit = defineEmits<(e: "selectemote", name: string) => void>();
 

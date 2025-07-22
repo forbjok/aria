@@ -1,10 +1,8 @@
 <script lang="ts">
 import * as P from "parsimmon";
-import { type VNodeArrayChildren, defineComponent, h } from "vue";
-
-import ChatEmote from "./ChatEmote.vue";
-
+import { defineComponent, h, type VNodeArrayChildren } from "vue";
 import { useRoomStore } from "@/stores/room";
+import ChatEmote from "./ChatEmote.vue";
 
 export default defineComponent({
   props: {
