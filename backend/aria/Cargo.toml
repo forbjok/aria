@@ -17,7 +17,7 @@ chrono = { workspace = true }
 clap = { workspace = true, features = ["derive"] }
 futures = { workspace = true }
 futures-channel = { workspace = true }
-jsonwebtoken = { workspace = true }
+jsonwebtoken = { workspace = true, features = ["rust_crypto"] }
 regex = { workspace = true }
 serde = { workspace = true }
 serde_derive = { workspace = true }

@@ -1,4 +1,4 @@
-use rand::{Rng, rng};
+use rand::{RngExt as _, rng};
 
 pub struct PasswordRules {
     pub alphabet: Vec<char>,

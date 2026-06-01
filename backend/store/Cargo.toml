@@ -11,7 +11,7 @@ async-trait = { workspace = true }
 chrono = { workspace = true }
 serde = { workspace = true }
 serde_derive = { workspace = true }
-sqlx = { workspace = true, features = ["chrono", "ipnetwork", "postgres", "runtime-tokio-rustls", "uuid"] }
+sqlx = { workspace = true, features = ["chrono", "ipnetwork", "postgres", "runtime-tokio", "uuid"] }
 tokio = { workspace = true }
 tracing = { workspace = true }
 uuid = { workspace = true }
