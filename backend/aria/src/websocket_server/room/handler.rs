@@ -178,15 +178,13 @@ pub(super) async fn handle_room_requests(
                 state.set_playback_state(0, &pbs, &core).await.ok();
             }
             _ = unload_check_interval.tick() => {
-                if let Some(unload_at) = unload_at {
-                    if Utc::now() > unload_at {
-                        info!("Unloading room '{}'...", state.name);
+                if let Some(unload_at) = unload_at && Utc::now() > unload_at {
+                    info!("Unloading room '{}'...", state.name);
 
-                        let (result_tx, result_rx) = oneshot::channel();
-                        if lobby_request_tx.unbounded_send(LobbyRequest::UnloadRoom { room_id: state.id, result_tx }).is_ok() {
-                            result_rx.await.ok();
-                            break;
-                        }
+                    let (result_tx, result_rx) = oneshot::channel();
+                    if lobby_request_tx.unbounded_send(LobbyRequest::UnloadRoom { room_id: state.id, result_tx }).is_ok() {
+                        result_rx.await.ok();
+                        break;
                     }
                 }
             }

@@ -123,10 +123,8 @@ pub(super) async fn handle_connection(
 
                                         if let Some(room) = cn_state.room.as_ref() {
                                             let mut is_authorized = false;
-                                            if let Ok(claims) = sv_state.auth.verify::<AuthClaims>(&token) {
-                                                if claims.for_room(room.room_id) {
-                                                    is_authorized = true;
-                                                }
+                                            if let Ok(claims) = sv_state.auth.verify::<AuthClaims>(&token) && claims.for_room(room.room_id) {
+                                                is_authorized = true;
                                             }
 
                                             if is_authorized {
