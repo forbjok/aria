@@ -1,11 +1,12 @@
 {
   "name": "aria",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
     "build": "rsbuild build",
     "check": "biome check --write",
-    "dev": "rsbuild dev",
+    "dev": "rsbuild --open",
     "format": "biome format --write",
     "preview": "rsbuild preview"
   },
