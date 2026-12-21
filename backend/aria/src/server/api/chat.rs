@@ -94,9 +94,7 @@ async fn create_post(
     }
 
     let new_post = lm::NewPost {
-        name: name
-            .and_then(|v| if v.is_empty() { None } else { Some(v) })
-            .map(|v| v.into()),
+        name: name.filter(|v| !v.is_empty()).map(|v| v.into()),
         comment: comment.map(|v| v.into()),
         image,
         ip,
