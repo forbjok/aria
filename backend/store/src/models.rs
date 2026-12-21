@@ -1,17 +1,17 @@
 use std::net::IpAddr;
 
-use chrono::{DateTime, Utc};
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 #[derive(Debug, sqlx::Type)]
 #[sqlx(type_name = "room")]
 pub struct Room {
     pub id: Option<i32>,
-    pub created_at: Option<DateTime<Utc>>,
-    pub updated_at: Option<DateTime<Utc>>,
+    pub created_at: Option<OffsetDateTime>,
+    pub updated_at: Option<OffsetDateTime>,
     pub name: Option<String>,
-    pub claimed_at: Option<DateTime<Utc>>,
-    pub expires_at: Option<DateTime<Utc>>,
+    pub claimed_at: Option<OffsetDateTime>,
+    pub expires_at: Option<OffsetDateTime>,
     pub password: Option<String>,
     pub content: Option<String>,
     pub playback_state: Option<String>,
@@ -21,8 +21,8 @@ pub struct Room {
 #[sqlx(type_name = "post")]
 pub struct Post {
     pub id: Option<i64>,
-    pub created_at: Option<DateTime<Utc>>,
-    pub updated_at: Option<DateTime<Utc>>,
+    pub created_at: Option<OffsetDateTime>,
+    pub updated_at: Option<OffsetDateTime>,
     pub room_id: Option<i32>,
     pub name: Option<String>,
     pub comment: Option<String>,
@@ -37,8 +37,8 @@ pub struct Post {
 pub struct Image {
     pub id: Option<i64>,
     pub post_id: Option<i64>,
-    pub created_at: Option<DateTime<Utc>>,
-    pub updated_at: Option<DateTime<Utc>>,
+    pub created_at: Option<OffsetDateTime>,
+    pub updated_at: Option<OffsetDateTime>,
     pub filename: Option<String>,
     pub hash: Option<String>,
     pub ext: Option<String>,
@@ -74,8 +74,8 @@ pub struct NewImage {
 #[sqlx(type_name = "emote")]
 pub struct Emote {
     pub id: Option<i32>,
-    pub created_at: Option<DateTime<Utc>>,
-    pub updated_at: Option<DateTime<Utc>>,
+    pub created_at: Option<OffsetDateTime>,
+    pub updated_at: Option<OffsetDateTime>,
     pub room_id: Option<i32>,
     pub name: Option<String>,
     pub hash: Option<String>,

@@ -4,8 +4,8 @@ use std::sync::Arc;
 
 use anyhow::Context;
 use aria_models::local::PlaybackStateAndTimestamp;
-use chrono::{DateTime, Utc};
 use futures_channel::mpsc::UnboundedSender;
+use time::OffsetDateTime;
 use tokio::sync::broadcast;
 use tokio::sync::mpsc::Sender;
 use tracing::{error, info};
@@ -32,7 +32,7 @@ pub(super) struct RoomState {
     emotes: Vec<am::Emote>,
     master: ConnectionId,
     content: Option<am::Content>,
-    playback_state_timestamp: DateTime<Utc>,
+    playback_state_timestamp: OffsetDateTime,
     playback_state: am::PlaybackState,
 }
 
@@ -190,7 +190,7 @@ impl RoomState {
 
         // Reset playback time
         self.playback_state.time = 0.;
-        self.playback_state_timestamp = Utc::now();
+        self.playback_state_timestamp = OffsetDateTime::now_utc();
 
         // Broadcast content change to members
         self.send_content()?;
@@ -252,7 +252,7 @@ impl RoomState {
             return Ok(());
         }
 
-        self.playback_state_timestamp = Utc::now();
+        self.playback_state_timestamp = OffsetDateTime::now_utc();
         self.playback_state = *ps;
         self.broadcast_playback_state()?;
 
@@ -329,7 +329,9 @@ impl RoomState {
         let rate = self.playback_state.rate;
 
         let time = if self.playback_state.is_playing {
-            let time_diff = ((Utc::now() - self.playback_state_timestamp).num_milliseconds() as f64 * rate) / 1000.;
+            let time_diff = ((OffsetDateTime::now_utc() - self.playback_state_timestamp).whole_milliseconds() as f64
+                * rate)
+                / 1000.;
 
             self.playback_state.time + time_diff
         } else {

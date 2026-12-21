@@ -8,10 +8,10 @@ edition = "2024"
 [dependencies]
 anyhow = { workspace = true }
 async-trait = { workspace = true }
-chrono = { workspace = true }
 serde = { workspace = true }
 serde_derive = { workspace = true }
-sqlx = { workspace = true, features = ["chrono", "ipnetwork", "postgres", "runtime-tokio", "uuid"] }
+sqlx = { workspace = true, features = ["ipnetwork", "postgres", "runtime-tokio", "time", "uuid"] }
+time = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
 uuid = { workspace = true }

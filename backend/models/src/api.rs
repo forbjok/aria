@@ -1,5 +1,5 @@
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 
 use crate::local as lm;
 
@@ -31,7 +31,8 @@ pub struct Post {
     pub name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    pub posted: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub posted: OffsetDateTime,
 
     #[serde(skip_serializing_if = "Option::is_none")]
     pub image: Option<Image>,

@@ -1,9 +1,10 @@
 use std::sync::Arc;
 
-use chrono::{DateTime, Duration, Utc};
 use futures::StreamExt;
 use futures_channel::mpsc::UnboundedReceiver;
 use futures_channel::mpsc::UnboundedSender;
+use time::Duration;
+use time::OffsetDateTime;
 use tokio::sync::broadcast;
 use tokio::sync::mpsc::Sender;
 use tokio::sync::oneshot;
@@ -89,7 +90,7 @@ pub(super) async fn handle_room_requests(
     mut shutdown_rx: broadcast::Receiver<()>,
     _shutdown_complete_tx: Sender<()>,
 ) {
-    let mut unload_at: Option<DateTime<Utc>> = None;
+    let mut unload_at: Option<OffsetDateTime> = None;
 
     let mut unload_check_interval = tokio::time::interval(std::time::Duration::from_secs(900));
 
@@ -119,7 +120,7 @@ pub(super) async fn handle_room_requests(
                         if state.is_deserted() {
                             info!("Room '{}' is deserted, unloading in 1 hour.", state.name);
 
-                            unload_at = Some(Utc::now() + Duration::hours(1));
+                            unload_at = Some(OffsetDateTime::now_utc() + Duration::hours(1));
                         }
                     }
                     RoomRequest::Post { post, result_tx } => {
@@ -178,7 +179,7 @@ pub(super) async fn handle_room_requests(
                 state.set_playback_state(0, &pbs, &core).await.ok();
             }
             _ = unload_check_interval.tick() => {
-                if let Some(unload_at) = unload_at && Utc::now() > unload_at {
+                if let Some(unload_at) = unload_at && OffsetDateTime::now_utc() > unload_at {
                     info!("Unloading room '{}'...", state.name);
 
                     let (result_tx, result_rx) = oneshot::channel();

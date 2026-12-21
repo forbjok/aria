@@ -1,7 +1,7 @@
 use std::{borrow::Cow, net::IpAddr, path::PathBuf};
 
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::api as am;
@@ -37,7 +37,7 @@ pub struct Post {
     pub name: Option<String>,
     pub comment: Option<String>,
     pub image: Option<PostImage>,
-    pub posted_at: DateTime<Utc>,
+    pub posted_at: OffsetDateTime,
     pub user_id: i64,
     pub admin: bool,
 }
@@ -85,10 +85,10 @@ pub struct RefreshRefreshTokenResult<C> {
     pub claims: C,
 }
 
-#[derive(Debug, Default, Deserialize, Serialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct PlaybackStateAndTimestamp {
     pub state: PlaybackState,
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: OffsetDateTime,
 }
 
 #[derive(Debug, Default)]
@@ -97,4 +97,13 @@ pub struct Room {
     pub name: String,
     pub content: Option<Content>,
     pub playback_state: Option<PlaybackStateAndTimestamp>,
+}
+
+impl Default for PlaybackStateAndTimestamp {
+    fn default() -> Self {
+        Self {
+            state: Default::default(),
+            timestamp: OffsetDateTime::UNIX_EPOCH,
+        }
+    }
 }
