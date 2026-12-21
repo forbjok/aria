@@ -17,9 +17,12 @@ importers:
       '@fortawesome/free-solid-svg-icons':
         specifier: ^7.3.1
         version: 7.3.1
-      '@videojs/html':
+      '@videojs/hlsjs-video':
         specifier: ^10.10.0
         version: 10.10.0
+      '@videojs/html':
+        specifier: ^10.10.0
+        version: 10.10.0(@videojs/hlsjs-video@10.10.0)
       '@vueuse/core':
         specifier: ^15.1.0
         version: 15.1.0(vue@3.5.48(typescript@7.1.2))
@@ -684,6 +687,9 @@ packages:
   '@videojs/element@10.10.0':
     resolution: {integrity: sha512-ZRNrNz+0NR48LolbsWMrd2hQqzJRMP6YElxtg/y1UHN4mqDdymMChS3GDpZsoXasdcIFpQLw5hRER/tmMo4o3g==}
 
+  '@videojs/hlsjs-video@10.10.0':
+    resolution: {integrity: sha512-Qh7o/9BdjIplDniVeff5nR7JcqeHeKaZO89opf2aD4fzfAiLm/Z5dNRgEtb+9RXlKCq47oCdG/TSZNwo7gTzRA==}
+
   '@videojs/html@10.10.0':
     resolution: {integrity: sha512-jMR26zn9sXF3koZKtL8gCKfhPltyyxctlcqLZnv0PlNL9tvZ0Zal8JAXcOQdX0lCHfG2fJzKpDCWIq8535jC6w==}
     peerDependencies:
@@ -1040,6 +1046,9 @@ packages:
   hasown@2.0.4:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
+
+  hls.js@1.7.4:
+    resolution: {integrity: sha512-3GlxGdPvT2YHvQYOt+yOzT/DEior/qJVNIylHA77kgeoBTdQQqi70GwefNEUmHQeNGyjC8U62+bruqW/Tpm+tg==}
 
   hookable@5.5.3:
     resolution: {integrity: sha512-Yc+BQe8SvoXH1643Qez1zqLRmbA5rCL+sSmk6TVos0LWVfNIB7PGncdlId77WzLGSIB5KaWgTaNTs2lNVEI6VQ==}
@@ -1964,7 +1973,15 @@ snapshots:
       '@lit/context': 1.1.6
       '@videojs/utils': 10.10.0
 
-  '@videojs/html@10.10.0':
+  '@videojs/hlsjs-video@10.10.0':
+    dependencies:
+      '@videojs/media': 10.10.0
+      '@videojs/native-hls-video': 10.10.0
+      '@videojs/spf': 10.10.0
+      '@videojs/utils': 10.10.0
+      hls.js: 1.7.4
+
+  '@videojs/html@10.10.0(@videojs/hlsjs-video@10.10.0)':
     dependencies:
       '@videojs/core': 10.10.0(@videojs/element@10.10.0)
       '@videojs/element': 10.10.0
@@ -1973,6 +1990,8 @@ snapshots:
       '@videojs/spf': 10.10.0
       '@videojs/store': 10.10.0(@videojs/element@10.10.0)
       '@videojs/utils': 10.10.0
+    optionalDependencies:
+      '@videojs/hlsjs-video': 10.10.0
     transitivePeerDependencies:
       - react
 
@@ -2282,6 +2301,8 @@ snapshots:
   hasown@2.0.4:
     dependencies:
       function-bind: 1.1.2
+
+  hls.js@1.7.4: {}
 
   hookable@5.5.3: {}
 

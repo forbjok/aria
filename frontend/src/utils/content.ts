@@ -2,6 +2,7 @@ export enum ContentType {
   YouTube = "youtube",
   GoogleDrive = "google_drive",
   Twitch = "twitch",
+  Hls = "hls",
   Unknown = "unknown",
 }
 

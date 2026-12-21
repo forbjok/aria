@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import "@videojs/html/video/player";
 import "@videojs/html/video/skin";
+import "@videojs/hlsjs-video";
 import { ref, watch } from "vue";
 import YouTubePlayer from "youtube-player";
 import PlayerStates from "youtube-player/dist/constants/PlayerStates";
@@ -478,6 +479,21 @@ defineExpose({
               @seeked="onSeek"
               @ratechange="onRateChange"
             ></video>
+          </video-skin>
+        </video-player>
+      </div>
+      <div v-if="content.type == 'hls'" class="video-container">
+        <video-player class="video-container">
+          <video-skin>
+            <hlsjs-video
+              ref="embeddedVideo"
+              :src="currentSource?.url"
+              @play="onPlay"
+              @playing="onPlaying"
+              @pause="onPause"
+              @seeked="onSeek"
+              @ratechange="onRateChange"
+            ></hlsjs-video>
           </video-skin>
         </video-player>
       </div>

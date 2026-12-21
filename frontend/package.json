@@ -14,6 +14,7 @@
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@videojs/hlsjs-video": "^10.10.0",
     "@videojs/html": "^10.10.0",
     "@vueuse/core": "^15.1.0",
     "axios": "^1.22.0",
