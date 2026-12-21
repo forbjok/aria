@@ -1,4 +1,8 @@
-import axios, { AxiosError, type AxiosProgressEvent, type RawAxiosRequestHeaders } from "axios";
+import axios, {
+  AxiosError,
+  type AxiosProgressEvent,
+  type RawAxiosRequestHeaders,
+} from "axios";
 import { defineStore } from "pinia";
 import { computed, ref, watch } from "vue";
 import type { Content, Emote, Room } from "@/models";
@@ -59,8 +63,12 @@ export const useRoomStore = defineStore("room", () => {
   });
 
   const exists = computed(() => id.value > 0);
-  const authKey = computed(() => (name.value ? `aria_room_${name.value}_auth` : undefined));
-  const settingsKey = computed(() => (name.value ? `aria_room_${name.value}_settings` : undefined));
+  const authKey = computed(() =>
+    name.value ? `aria_room_${name.value}_auth` : undefined,
+  );
+  const settingsKey = computed(() =>
+    name.value ? `aria_room_${name.value}_settings` : undefined,
+  );
   const isAuthorized = computed(() => !!auth.value?.access_token);
 
   const emotes = ref<Record<string, Emote>>({});
@@ -179,7 +187,10 @@ export const useRoomStore = defineStore("room", () => {
     };
 
     try {
-      const response = await axios.post<LoginResponse>("/api/auth/refresh", data);
+      const response = await axios.post<LoginResponse>(
+        "/api/auth/refresh",
+        data,
+      );
       auth.value = response.data;
     } catch (e) {
       // If refresh request returns unauthorized, clear auth info.
@@ -242,7 +253,10 @@ export const useRoomStore = defineStore("room", () => {
     });
   }
 
-  async function setContent(url: string, options?: { duration?: number; isLivestream?: boolean }) {
+  async function setContent(
+    url: string,
+    options?: { duration?: number; isLivestream?: boolean },
+  ) {
     if (!isAuthorized.value) {
       console.log("User not authorized to perform action.");
       return;
@@ -293,7 +307,10 @@ export const useRoomStore = defineStore("room", () => {
     });
   }
 
-  async function submitEmote(emote: NewEmote, onUploadProgress?: (progressEvent: AxiosProgressEvent) => void) {
+  async function submitEmote(
+    emote: NewEmote,
+    onUploadProgress?: (progressEvent: AxiosProgressEvent) => void,
+  ) {
     const formData = new FormData();
     formData.append("name", emote.name);
     formData.append("image", emote.image!, emote.image!.name);

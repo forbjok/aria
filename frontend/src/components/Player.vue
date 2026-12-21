@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import videojs from "video.js";
-import type VideojsPlayer from "video.js/dist/types/player";
+import "@videojs/html/video/player";
+import "@videojs/html/video/skin";
 import { ref, watch } from "vue";
 import YouTubePlayer from "youtube-player";
 import PlayerStates from "youtube-player/dist/constants/PlayerStates";
@@ -53,7 +53,6 @@ let isAutoUpdate = false;
 let isPlaying = false;
 let isYouTubePlayerLoaded = false;
 let playbackController: PlaybackController | null;
-let videojsPlayer: VideojsPlayer | null;
 
 const isContentLoaded = ref(false);
 const sources = ref<Source[]>([]);
@@ -80,10 +79,6 @@ const beginAuto = async () => {
 };
 
 const setContent = async (_content?: ContentInfo) => {
-  // Dispose old Video.js player
-  videojsPlayer?.dispose();
-  videojsPlayer = null;
-
   isContentLoaded.value = false;
   currentSource.value = null;
   setSource.value = null;
@@ -176,7 +171,10 @@ const setContent = async (_content?: ContentInfo) => {
         meta: content.value.meta,
       },
       onLoaded: async (_sources) => {
-        console.log("Google Drive Userscript successfully retrieved sources.", _sources);
+        console.log(
+          "Google Drive Userscript successfully retrieved sources.",
+          _sources,
+        );
         sources.value = _sources;
 
         await delay(100);
@@ -184,22 +182,6 @@ const setContent = async (_content?: ContentInfo) => {
         if (!video) {
           return;
         }
-
-        videojsPlayer = videojs(video, { controls: true }, () => {
-          video.addEventListener(
-            "canplay",
-            () => {
-              isContentLoaded.value = true;
-            },
-            { once: true },
-          );
-
-          selectSource(_sources[0]);
-        });
-
-        setSource.value = (source) => {
-          videojsPlayer?.src({ src: source.url, type: source.mediaType });
-        };
 
         canSelectSource.value = true;
 
@@ -271,21 +253,15 @@ const setContent = async (_content?: ContentInfo) => {
     return;
   }
 
-  videojsPlayer = videojs(video, { controls: true }, () => {
-    video.addEventListener(
-      "canplay",
-      () => {
-        isContentLoaded.value = true;
-      },
-      { once: true },
-    );
+  video.addEventListener(
+    "canplay",
+    () => {
+      isContentLoaded.value = true;
+    },
+    { once: true },
+  );
 
-    selectSource(source);
-  });
-
-  setSource.value = (source) => {
-    videojsPlayer?.src({ src: source.url, type: source.mediaType });
-  };
+  selectSource(source);
 
   playbackController = {
     getDuration: async (): Promise<number> => {
@@ -405,7 +381,7 @@ const selectSource = (source: Source) => {
   setSource.value(source);
 };
 
-let showControlsTimeout: number | null;
+let showControlsTimeout: ReturnType<typeof setTimeout> | null;
 const showControls = () => {
   if (!canSelectSource.value) {
     return;
@@ -464,7 +440,12 @@ defineExpose({
 
 <template>
   <div class="player" @mousemove="onMouseMove" @touchstart="onTouchStart">
-    <div v-if="canSelectSource" v-show="isControlsVisible" class="source-selector" @mouseleave="closeSourceList">
+    <div
+      v-if="canSelectSource"
+      v-show="isControlsVisible"
+      class="source-selector"
+      @mouseleave="closeSourceList"
+    >
       <div v-show="isSourceListOpen" class="source-list">
         <button
           v-for="source of sources"
@@ -476,37 +457,46 @@ defineExpose({
           {{ source.description }}
         </button>
       </div>
-      <div class="current-source" :class="{ open: isSourceListOpen }" @click="openSourceList">
+      <div
+        class="current-source"
+        :class="{ open: isSourceListOpen }"
+        @click="openSourceList"
+      >
         {{ currentSource?.description }}
       </div>
     </div>
     <div v-if="!!content" class="video-container">
       <div v-if="content.type == 'unknown'" class="video-container">
-        <video
-          controls
-          ref="embeddedVideo"
-          class="video-container video-js"
-          @play="onPlay"
-          @playing="onPlaying"
-          @pause="onPause"
-          @seeked="onSeek"
-          @ratechange="onRateChange"
-        ></video>
+        <video-player class="video-container">
+          <video-skin>
+            <video
+              ref="embeddedVideo"
+              :src="currentSource?.url"
+              @play="onPlay"
+              @playing="onPlaying"
+              @pause="onPause"
+              @seeked="onSeek"
+              @ratechange="onRateChange"
+            ></video>
+          </video-skin>
+        </video-player>
       </div>
       <div v-if="content.type == 'youtube'" class="video-container">
         <div ref="youtubePlayer" class="video-container youtube-player"></div>
       </div>
       <div v-if="content.type == 'google_drive'" class="video-container">
-        <video
-          controls
-          ref="googleDriveVideo"
-          class="video-container video-js"
-          @play="onPlay"
-          @playing="onPlaying"
-          @pause="onPause"
-          @seeked="onSeek"
-          @ratechange="onRateChange"
-        ></video>
+        <video-player class="video-container">
+          <video-skin>
+            <video
+              ref="googleDriveVideo"
+              @play="onPlay"
+              @playing="onPlaying"
+              @pause="onPause"
+              @seeked="onSeek"
+              @ratechange="onRateChange"
+            ></video>
+          </video-skin>
+        </video-player>
       </div>
       <iframe
         v-if="content.type == 'twitch'"
@@ -597,5 +587,16 @@ defineExpose({
       opacity: 1;
     }
   }
+}
+
+video-skin {
+  --media-border-radius: 0;
+  --media-border-color: transparent;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 </style>

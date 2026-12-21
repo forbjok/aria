@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - filesize@11.0.39
+permissions:
+  vue-router:
+    skills: false

@@ -19,7 +19,7 @@ const statusText = ref<string>();
 const addLivestreamOrVodDialog = ref<typeof Dialog>();
 const player = ref<typeof Player>();
 
-let cancelTimeout: number | undefined;
+let cancelTimeout: ReturnType<typeof setTimeout> | undefined;
 
 const setContent = async () => {
   if (!contentUrl.value) return;

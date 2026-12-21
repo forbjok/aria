@@ -11,9 +11,6 @@ import "@fortawesome/fontawesome-free/js/fontawesome";
 import "@fortawesome/fontawesome-free/js/regular";
 import "@fortawesome/fontawesome-free/js/solid";
 
-// Import third-party stylesheets
-import "video.js/src/css/video-js.scss";
-
 // Import main stylesheet
 import "@/styles/main.scss";
 

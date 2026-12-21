@@ -3,8 +3,20 @@ import { pluginBasicSsl } from "@rsbuild/plugin-basic-ssl";
 import { pluginSass } from "@rsbuild/plugin-sass";
 import { pluginVue } from "@rsbuild/plugin-vue";
 
+const videoJsElements = new Set(["video-player", "video-skin"]);
+
 export default defineConfig({
-  plugins: [pluginSass(), pluginVue(), pluginBasicSsl()],
+  plugins: [
+    pluginSass(),
+    pluginVue({
+      vueLoaderOptions: {
+        compilerOptions: {
+          isCustomElement: (tag) => videoJsElements.has(tag),
+        },
+      },
+    }),
+    pluginBasicSsl(),
+  ],
   html: {
     template: "./index.html",
     favicon: "./favicon.ico",

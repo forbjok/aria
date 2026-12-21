@@ -29,11 +29,12 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noNonNullAssertion": "off",
         "noParameterAssign": "off",
-        "noUselessElse": "off"
+        "noUselessElse": "off",
+        "useVueMultiWordComponentNames": "off"
       },
       "suspicious": {
         "noExplicitAny": "off"

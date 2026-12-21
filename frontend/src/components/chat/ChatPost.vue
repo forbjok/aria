@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { format, isSameDay, isSameYear, parseJSON } from "date-fns";
+import { format, isSameDay, isSameYear, toDate } from "date-fns";
 import { ref, toRefs } from "vue";
 
 import Image from "@/components/common/Image.vue";
@@ -49,7 +49,7 @@ const deletePost = () => {
 
 const formatTime = (value: string): string => {
   const now = new Date();
-  const time = parseJSON(value);
+  const time = toDate(value);
 
   if (isSameDay(now, time)) {
     // If time is today, omit the date
@@ -65,16 +65,28 @@ const formatTime = (value: string): string => {
 </script>
 
 <template>
-  <div :id="`p${post.id}`" class="post" :class="{ highlight: highlight, admin: post.admin, you: post.you }">
+  <div
+    :id="`p${post.id}`"
+    class="post"
+    :class="{ highlight: highlight, admin: post.admin, you: post.you }"
+  >
     <div class="post-header">
       <div class="post-info">
         <span class="time">{{ formatTime(post.posted) }}</span>
         <span class="name">{{ post.name || "Anonymous" }}</span>
-        <i v-if="post.admin" class="admin fa-solid fa-star" title="Room Admin"></i>
+        <i
+          v-if="post.admin"
+          class="admin fa-solid fa-star"
+          title="Room Admin"
+        ></i>
         <span v-if="post.you" class="you">(You)</span>
         <button @click="clickQuoteLink(post.id)">No.</button>
         <button @click="quotePost(post.id)">{{ post.id }}</button>
-        <i v-if="post.isDeleted" class="fa-solid fa-skull-crossbones" title="Deleted"></i>
+        <i
+          v-if="post.isDeleted"
+          class="fa-solid fa-skull-crossbones"
+          title="Deleted"
+        ></i>
       </div>
       <div v-if="actions" class="admin-actions">
         <button
@@ -88,10 +100,26 @@ const formatTime = (value: string): string => {
       </div>
     </div>
     <div v-if="!post.isDeleted" class="post-body">
-      <div v-if="post.image" class="post-image" :class="{ expanded: expandImage }">
-        <a :href="post.image.url" @click.prevent="toggleExpandImage" target="_blank">
-          <Image class="thumbnail" :src="post.image.tn_url" :title="post.image.filename" />
-          <Image v-if="expandImage" class="expanded-image" :src="post.image.url" />
+      <div
+        v-if="post.image"
+        class="post-image"
+        :class="{ expanded: expandImage }"
+      >
+        <a
+          :href="post.image.url"
+          @click.prevent="toggleExpandImage"
+          target="_blank"
+        >
+          <Image
+            class="thumbnail"
+            :src="post.image.tn_url"
+            :title="post.image.filename"
+          />
+          <Image
+            v-if="expandImage"
+            class="expanded-image"
+            :src="post.image.url"
+          />
         </a>
         <div class="filename">{{ post.image.filename }}</div>
       </div>
